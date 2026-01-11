@@ -1,0 +1,46 @@
+﻿@page
+@model Proiect_SalaFitness.Pages.Trainers.DetailsModel
+
+@{
+    ViewData["Title"] = "Trainer Details";
+}
+
+<h1 class="mb-3">@Model.Trainer.FullName</h1>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <p class="text-muted mb-3">
+            Informații despre antrenor.
+        </p>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Trainer.Description))
+        {
+            <div class="alert alert-info">
+                <strong>Despre antrenor:</strong><br />
+                @Model.Trainer.Description
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">Nu există descriere pentru acest antrenor.</p>
+        }
+
+        <div class="mt-3">
+            <a asp-page="./Index" class="btn btn-secondary">
+                Înapoi
+            </a>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-page="./Edit" asp-route-id="@Model.Trainer.ID"
+                   class="btn btn-warning ms-2">
+                    Edit
+                </a>
+            }
+        </div>
+
+    </div>
+</div>
+
+

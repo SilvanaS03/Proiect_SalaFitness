@@ -1,0 +1,69 @@
+﻿@page
+@model Proiect_SalaFitness.Pages.ClassSessions.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalii clasă";
+}
+
+<h1 class="mb-3">@Model.ClassSession.Name</h1>
+
+<div class="mb-4">
+    <span class="badge bg-secondary">@Model.ClassSession.Type</span>
+    <span class="badge bg-light text-dark border ms-2">
+        @Model.ClassSession.ScheduledAt.ToString("dd.MM.yyyy HH:mm")
+    </span>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <div class="row">
+            <div class="col-md-6">
+                <p class="mb-2">
+                    <strong>Preț:</strong> @Model.ClassSession.Price.ToString("0.00") lei
+                </p>
+
+                <p class="mb-2">
+                    <strong>Antrenor:</strong>
+                    @if (Model.ClassSession.Trainer != null)
+                    {
+                        <a asp-page="/Trainers/Details" asp-route-id="@Model.ClassSession.TrainerID">
+                            @Model.ClassSession.Trainer.FullName
+                        </a>
+                    }
+                    else
+                    {
+                        <span>—</span>
+                    }
+                </p>
+            </div>
+
+            <div class="col-md-6">
+                <p class="mb-2">
+                    <strong>Tip clasă:</strong> @Model.ClassSession.Type
+                </p>
+
+                <p class="mb-2">
+                    <strong>Data & ora:</strong> @Model.ClassSession.ScheduledAt.ToString("dd.MM.yyyy HH:mm")
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            @if (User?.Identity?.IsAuthenticated == true)
+            {
+                <a asp-page="/Bookings/Create"
+                   asp-route-classSessionId="@Model.ClassSession.ID"
+                   class="btn btn-primary">
+                    Programează-te
+                </a>
+            }
+
+            <a asp-page="./Index" class="btn btn-secondary ms-2">
+                Înapoi
+            </a>
+        </div>
+
+    </div>
+</div>
+

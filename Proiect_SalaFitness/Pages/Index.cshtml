@@ -1,0 +1,62 @@
+﻿@page
+@model Proiect_SalaFitness.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+
+<div class="position-relative text-center mb-5">
+    <img src="~/images/pozahome.jpg"
+         alt="Sala Fitness"
+         class="w-100"
+         style="
+            height:420px;
+            object-fit:cover;
+            object-position:center center;
+         " />
+
+    <div class="position-absolute top-50 start-50 translate-middle text-white"
+         style="background: rgba(0,0,0,0.45); padding:30px 40px; border-radius:12px;">
+        <h1 class="display-5 fw-bold mb-3">Sala Fitness</h1>
+        <p class="fs-5 mb-4">
+            Programează-te la clasele noastre și antrenează-te cu profesioniști.
+        </p>
+
+        <a asp-page="/ClassSessions/Index" class="btn btn-primary btn-lg">
+            Vezi clasele
+        </a>
+    </div>
+</div>
+
+
+<div class="container">
+
+    <div class="row text-center mt-5">
+
+        <div class="col-md-4">
+            <h4>Clase moderne</h4>
+            <p>
+                Antrenamente variate pentru toate nivelurile,
+                adaptate nevoilor tale.
+            </p>
+        </div>
+
+        <div class="col-md-4">
+            <h4>Antrenori certificați</h4>
+            <p>
+                Lucrează cu antrenori profesioniști și experimentați.
+            </p>
+        </div>
+
+        <div class="col-md-4">
+            <h4>Programări online</h4>
+            <p>
+                Rezervă rapid locul tău la clasă,
+                direct din aplicație.
+            </p>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,83 @@
+﻿@page
+@model Proiect_SalaFitness.Pages.ClassSessions.IndexModel
+
+@{
+    ViewData["Title"] = "Class Sessions";
+}
+
+<div class="page-hero" style="--hero-image: url('/images/classes-bg.jpg');">
+    <div class="container py-5">
+
+        <div class="d-flex align-items-center justify-content-between mb-4">
+            <h1 class="text-white m-0">Clase</h1>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-page="Create" class="btn btn-primary">
+                    Create New
+                </a>
+            }
+        </div>
+
+        <div class="row g-4">
+            @foreach (var item in Model.ClassSession)
+            {
+                <div class="col-md-4">
+                    <div class="card overlay-card shadow h-100">
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title">@item.Name</h5>
+
+                            <div class="mb-2">
+                                <span class="badge bg-secondary">@item.Type</span>
+                            </div>
+
+                            <p class="card-text mb-2">
+                                <strong>Data & ora:</strong>
+                                @item.ScheduledAt.ToString("dd.MM.yyyy HH:mm")
+                            </p>
+
+                            <p class="card-text mb-3">
+                                <strong>Preț:</strong> @item.Price.ToString("0.00") lei
+                            </p>
+
+                            <div class="mt-auto d-flex gap-2 flex-wrap">
+                                <a asp-page="./Details"
+                                   asp-route-id="@item.ID"
+                                   class="btn btn-outline-primary btn-sm">
+                                    Detalii
+                                </a>
+
+                                @if (User?.Identity?.IsAuthenticated == true)
+                                {
+                                    <a asp-page="/Bookings/Create"
+                                       asp-route-classSessionId="@item.ID"
+                                       class="btn btn-primary btn-sm">
+                                        Programează-te
+                                    </a>
+                                }
+
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-page="./Edit"
+                                       asp-route-id="@item.ID"
+                                       class="btn btn-warning btn-sm">
+                                        Edit
+                                    </a>
+
+                                    <a asp-page="./Delete"
+                                       asp-route-id="@item.ID"
+                                       class="btn btn-danger btn-sm">
+                                        Delete
+                                    </a>
+                                }
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>
